@@ -37532,6 +37532,302 @@
         }
       }
     },
+    "config.mouseGuard" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إبقاء مؤشر Mac خارج الألعاب بملء الشاشة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nezobrazovat kurzor Macu ve hrách na celou obrazovku"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold Mac-markøren ude af spil i fuld skærm"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-Zeiger aus Vollbildspielen fernhalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the Mac cursor out of full-screen games"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the Mac cursor out of full-screen games"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar el cursor del Mac en juegos a pantalla completa"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä Macin osoitin poissa koko näytön peleistä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer le curseur du Mac dans les jeux en plein écran"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni il cursore del Mac fuori dai giochi a schermo intero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルスクリーンのゲームに Mac のカーソルを表示しない"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 화면 게임에서 Mac 커서 숨기기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd de Mac-cursor uit games op volledig scherm"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukrywaj kursor Maca w grach pełnoekranowych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter o cursor do Mac fora dos jogos em tela cheia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter o cursor do Mac fora dos jogos em ecrã completo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ține cursorul Mac departe de jocurile pe ecran complet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не показывать курсор Mac в полноэкранных играх"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Håll Mac-pekaren borta från spel i helskärm"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam ekran oyunlarda Mac imlecini gizle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не показувати курсор Mac у повноекранних іграх"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẩn con trỏ Mac trong trò chơi toàn màn hình"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在全屏游戏中隐藏 Mac 指针"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在全螢幕遊戲中隱藏 Mac 指標"
+          }
+        }
+      }
+    },
+    "config.mouseGuard.info" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمنع شريط القوائم وشريط Dock والإشعارات من الظهور فوق لعبة بملء الشاشة وإعادة المؤشر. تُظلم الشاشات الأخرى ما دامت اللعبة تملأ الشاشة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zabrání tomu, aby se nad hrou na celou obrazovku objevil řádek nabídek, Dock nebo oznámení a vrátil kurzor. Ostatní displeje během hry zhasnou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forhindrer menulinjen, Dock og notifikationer i at dukke op over et spil i fuld skærm og bringe markøren tilbage. Andre skærme bliver mørke, mens spillet fylder skærmen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verhindert, dass Menüleiste, Dock und Mitteilungen über einem Vollbildspiel erscheinen und den Zeiger zurückbringen. Andere Bildschirme bleiben dunkel, solange das Spiel den Bildschirm füllt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops the menu bar, Dock and notifications from coming up over a full-screen game and bringing the cursor back. Other displays go dark while the game fills the screen."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops the menu bar, Dock and notifications from coming up over a full-screen game and bringing the cursor back. Other displays go dark while the game fills the screen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evita que la barra de menús, el Dock y las notificaciones aparezcan sobre un juego a pantalla completa y vuelvan a mostrar el cursor. Las demás pantallas se oscurecen mientras el juego ocupa la pantalla."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estää valikkoriviä, Dockia ja ilmoituksia ilmestymästä koko näytön pelin päälle ja tuomasta osoitinta takaisin. Muut näytöt pimenevät, kun peli täyttää näytön."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empêche la barre des menus, le Dock et les notifications d'apparaître par-dessus un jeu en plein écran et d'y ramener le curseur. Les autres écrans s'éteignent tant que le jeu occupe l'écran."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedisce che la barra dei menu, il Dock e le notifiche compaiano sopra un gioco a schermo intero riportando il cursore. Gli altri schermi restano scuri finché il gioco occupa lo schermo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルスクリーンのゲームの上にメニューバー、Dock、通知が表示されてカーソルが戻ってくるのを防ぎます。ゲームが画面を占有している間、ほかのディスプレイは暗くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 화면 게임 위에 메뉴 막대, Dock, 알림이 나타나 커서가 다시 보이는 것을 막습니다. 게임이 화면을 채우는 동안 다른 디스플레이는 꺼집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorkomt dat de menubalk, het Dock en meldingen over een game op volledig scherm verschijnen en de cursor terugbrengen. Andere schermen worden donker zolang de game het scherm vult."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie pozwala, by pasek menu, Dock i powiadomienia pojawiały się nad grą pełnoekranową i przywracały kursor. Pozostałe ekrany gasną, dopóki gra zajmuje ekran."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impede que a barra de menus, o Dock e as notificações apareçam sobre um jogo em tela cheia e tragam o cursor de volta. Outras telas ficam escuras enquanto o jogo ocupa a tela."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impede que a barra de menus, a Dock e as notificações apareçam sobre um jogo em ecrã completo e tragam o cursor de volta. Os outros ecrãs ficam escuros enquanto o jogo ocupa o ecrã."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Împiedică bara de meniu, Dock-ul și notificările să apară peste un joc pe ecran complet și să readucă cursorul. Celelalte ecrane se întunecă cât timp jocul ocupă ecranul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не даёт строке меню, Dock и уведомлениям появляться поверх полноэкранной игры и возвращать курсор. Другие дисплеи гаснут, пока игра занимает экран."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hindrar menyraden, Dock och notiser från att dyka upp över ett spel i helskärm och ta tillbaka pekaren. Andra skärmar blir svarta medan spelet fyller skärmen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menü çubuğunun, Dock'un ve bildirimlerin tam ekran bir oyunun üzerinde belirip imleci geri getirmesini engeller. Oyun ekranı kaplarken diğer ekranlar kararır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не дає рядку меню, Dock і сповіщенням з'являтися поверх повноекранної гри та повертати курсор. Інші дисплеї гаснуть, поки гра займає екран."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngăn thanh menu, Dock và thông báo xuất hiện trên trò chơi toàn màn hình và làm con trỏ hiện lại. Các màn hình khác sẽ tối đi khi trò chơi chiếm toàn màn hình."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防止菜单栏、程序坞和通知出现在全屏游戏上方并让指针重新出现。游戏占满屏幕时，其他显示器会变暗。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "避免選單列、Dock 與通知出現在全螢幕遊戲上方並讓指標重新出現。遊戲佔滿螢幕時，其他顯示器會變暗。"
+          }
+        }
+      }
+    },
     "config.notAvailable" : {
       "localizations" : {
         "ar" : {

@@ -718,6 +718,17 @@ public struct BottleSettings: Codable, Equatable {
         set { inputConfig.commandActsAsControl = newValue }
     }
 
+    /// Whether the macOS cursor is kept out of full-screen games.
+    ///
+    /// When true, Wine's Mac driver captures the displays while a game is
+    /// full screen and frontmost, so the menu bar, Dock and notifications
+    /// cannot come up over it and bring the macOS cursor back. Every display
+    /// is captured, so other monitors go dark meanwhile. See ``MouseGuard``.
+    public var mouseGuard: Bool {
+        get { inputConfig.mouseGuard }
+        set { inputConfig.mouseGuard = newValue }
+    }
+
     // MARK: - Custom DLL overrides
 
     /// User-defined DLL overrides for this bottle.

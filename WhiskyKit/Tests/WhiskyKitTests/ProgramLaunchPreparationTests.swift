@@ -71,6 +71,9 @@ final class ProgramLaunchPreparationTests {
         let bottle = Bottle(bottleUrl: bottleURL)
         bottle.settings.graphicsBackend = .dxvk
         bottle.settings.dllOverrides = [DLLOverrideEntry(dllName: "d2d1", mode: .nativeThenBuiltin)]
+        // Off, so the font alias tests see only the imports they set up; it
+        // leaves an absent display capture setting absent.
+        bottle.settings.mouseGuard = false
         return bottle
     }
 
@@ -213,6 +216,22 @@ final class ProgramLaunchPreparationTests {
         _ = try await program.prepareLaunch(args: [], overrideWriter: recorder.writer, importer: recorder.importer)
 
         #expect(recorder.imports.isEmpty)
+    }
+
+    @Test("A launch turns the display capture on before the program starts")
+    func launchSetsMouseGuardCapture() async throws {
+        let bottle = try makeBottle()
+        bottle.settings.mouseGuard = true
+        // A prefix that has been set up, with nothing under the Mac driver's key.
+        try addCJKFonts(to: bottle, collection: false)
+        let game = try makeExecutable("Games/Game.exe", in: bottle)
+        let recorder = RegistryRecorder()
+
+        _ = try await Wine.prepareProgramLaunch(
+            at: game, bottle: bottle, overrideWriter: recorder.writer, importer: recorder.importer
+        )
+
+        #expect(recorder.imports == [MouseGuard.registryDocument(value: "y")])
     }
 
     @Test("A launch without a Program adds the font aliases before it reads a bottle setting")

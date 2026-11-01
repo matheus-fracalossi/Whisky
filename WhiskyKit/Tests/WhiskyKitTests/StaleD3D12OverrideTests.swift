@@ -45,6 +45,9 @@ final class StaleD3D12OverrideTests {
         )
         let bottle = Bottle(bottleUrl: bottleURL)
         bottle.settings.graphicsBackend = backend
+        // Off, so the imports a launch makes are only the overrides' own; it
+        // leaves an absent display capture setting absent.
+        bottle.settings.mouseGuard = false
         return bottle
     }
 

@@ -389,7 +389,8 @@ public class Wine {
     /// Prepares a bottle to launch a program, without launching it.
     ///
     /// This is everything `runProgram` does before it starts the process: it
-    /// adds the Noto CJK aliases once Source Han Sans is installed, resolves
+    /// adds the Noto CJK aliases once Source Han Sans is installed, sets the
+    /// display capture ``BottleSettings/mouseGuard`` asks for, resolves
     /// the effective graphics backend, deploys that backend's files into the
     /// prefix, builds the environment, and writes the launch's DLL overrides
     /// into the prefix registry. What it writes stays in the prefix, so running
@@ -422,11 +423,11 @@ public class Wine {
     ///     Defaults to whether the GPTK payload is deployed; tests pin it.
     ///   - overrideWriter: What writes the DLL overrides into the prefix registry. Tests pass a
     ///     recorder, so they can see what a launch writes without running Wine.
-    ///   - importer: What imports the CJK font aliases the prefix is missing. Tests pass a
-    ///     recorder here too.
+    ///   - importer: What imports the CJK font aliases the prefix is missing and the
+    ///     display capture setting. Tests pass a recorder here too.
     /// - Returns: The environment and `wine64` arguments the launch runs with.
     /// - Throws: An error if a backend's files cannot be deployed or the DLL override import
-    ///   cannot be started. A failed font alias import is only logged.
+    ///   cannot be started. A failed font alias or display capture import is only logged.
     @MainActor
     static func prepareProgramLaunch(
         at url: URL, args: [String] = [], bottle: Bottle, environment: [String: String] = [:],
@@ -446,6 +447,9 @@ public class Wine {
         // before the program starts, since a process reads the aliases once, and
         // like every Wine process it reconciles the user profile before starting.
         await syncCJKFontReplacements(bottle: bottle, importer: importer)
+        // The display capture likewise: the Mac driver reads it once, as the
+        // program's process starts.
+        await syncMouseGuard(bottle: bottle, importer: importer)
 
         // Everything below resolves against the bottle's own runtime.
         let runtime = bottle.runtime

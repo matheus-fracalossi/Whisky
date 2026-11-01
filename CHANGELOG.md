@@ -44,6 +44,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which ships the tool. A policy someone forced on or off themselves is left
   alone, and `whisky run` never touches it, since it exits before the game
   does.
+- MouseGuard: the macOS cursor no longer turns up over a full-screen game. It
+  came back whenever the menu bar, the Dock or a notification came up over the
+  game, as aiming or edge panning runs the pointer into the screen's edges.
+  Every launch now sets Wine's `CaptureDisplaysForFullscreen` in the bottle,
+  so the Mac driver captures the displays while a game is full screen and
+  frontmost; a launch reads `user.reg` and imports only when the value has to
+  change. On by default, per bottle (**Input → Keep the Mac cursor out of
+  full-screen games**); other displays go dark while the game fills the
+  screen.
 
 ### Fixed
 - Removing a stale native dxgi.dll from a bottle now puts Wine's own marked

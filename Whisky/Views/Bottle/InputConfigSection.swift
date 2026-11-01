@@ -29,6 +29,24 @@ struct InputConfigSection: View {
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {
             VStack(alignment: .leading, spacing: 12) {
+                Toggle(isOn: $bottle.settings.mouseGuard) {
+                    VStack(alignment: .leading) {
+                        Text("config.mouseGuard")
+                        Text("config.mouseGuard.info")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+                .onChange(of: bottle.settings.mouseGuard) {
+                    // Now, not at the next launch: a game started from a Steam
+                    // that is already running never goes through Whisky.
+                    let bottleRef = bottle
+                    Task { await Wine.syncMouseGuard(bottle: bottleRef) }
+                }
+                .accessibilityIdentifier("input.mouseGuard")
+
+                Divider()
+
                 // Main toggle for controller compatibility mode
                 Toggle("Controller Compatibility Mode", isOn: $bottle.settings.controllerCompatibilityMode)
                     .help("""

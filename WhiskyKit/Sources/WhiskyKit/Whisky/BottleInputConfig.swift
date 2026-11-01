@@ -86,6 +86,13 @@ public struct BottleInputConfig: Codable, Equatable {
     /// keystrokes register inside Wine apps as their Windows equivalents.
     /// Applied at bottle init / on toggle via `winetricks` registry writes.
     var commandActsAsControl: Bool = false
+    /// Whether the macOS cursor is kept out of full-screen games.
+    ///
+    /// When `true`, sets `CaptureDisplaysForFullscreen` under
+    /// `HKCU\Software\Wine\Mac Driver` before every launch, so the menu bar,
+    /// Dock and notifications cannot come up over a full-screen game and bring
+    /// the cursor back with them. See ``MouseGuard``.
+    var mouseGuard: Bool = true
 
     public init() {}
 
@@ -112,5 +119,6 @@ public struct BottleInputConfig: Codable, Equatable {
             Bool.self,
             forKey: .commandActsAsControl
         ) ?? false
+        self.mouseGuard = try container.decodeIfPresent(Bool.self, forKey: .mouseGuard) ?? true
     }
 }
