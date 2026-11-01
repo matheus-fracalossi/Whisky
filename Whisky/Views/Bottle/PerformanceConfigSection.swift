@@ -41,6 +41,18 @@ struct PerformanceConfigSection: View {
                         .foregroundColor(.secondary)
                 }
             }
+            Toggle(isOn: $bottle.settings.gameMode) {
+                VStack(alignment: .leading) {
+                    Text("config.gameMode")
+                    Text(
+                        GameMode.shared.isAvailable
+                            ? LocalizedStringKey("config.gameMode.info") : "config.gameMode.unavailable"
+                    )
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            }
+            .disabled(!GameMode.shared.isAvailable)
             // Install VC++ Runtime button (needed for Unity IL2CPP and other C++ games)
             if !bottle.settings.vcRedistInstalled {
                 Button {

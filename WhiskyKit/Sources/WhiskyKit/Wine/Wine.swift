@@ -359,6 +359,7 @@ public class Wine {
         // grace window before standing down, so it wants the smallest gap it can
         // get between itself and the program it is bridging for.
         DiscordIntegration.shared.programLaunching(url, bottle: bottle)
+        GameMode.shared.programLaunching(bottle: bottle)
 
         var exitCode: Int32 = 0
         for await output in try runProcess(
@@ -395,8 +396,8 @@ public class Wine {
     /// the returned arguments with the returned environment later, from a
     /// terminal, starts the program with the DLLs, fonts and settings a launch
     /// from Whisky gives it. What only happens while `runProgram` runs is not
-    /// part of it: the log file and run log entry, the App Nap assertion, and
-    /// the Discord bridge and presence.
+    /// part of it: the log file and run log entry, the App Nap assertion, Game
+    /// Mode, and the Discord bridge and presence.
     ///
     /// - Parameters:
     ///   - url: The URL to the Windows executable (.exe) file.

@@ -45,6 +45,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
+        // Only the app turns Game Mode on: it stays around to turn it back off.
+        GameMode.shared.startManaging()
+
         // Background cleanup of orphaned temp files from previous sessions
         Task.detached {
             await TempFileTracker.shared.cleanupOldFiles(olderThan: 24 * 60 * 60)
@@ -93,6 +96,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 )
             }
         }
+
+        // Synchronous: once Whisky is gone, nothing would put the policy back.
+        GameMode.shared.stopManaging()
 
         // Synchronous best-effort temp file cleanup (cannot await in applicationWillTerminate)
         let trackedFiles = TempFileTracker.shared.getAllTrackedFiles()

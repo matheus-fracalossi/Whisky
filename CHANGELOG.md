@@ -36,6 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   relinks those libraries against the system libiconv in place (the Mach-O load
   command is rewritten and the library re-signed), with no developer tools
   needed.
+- Game Mode: macOS never turns Game Mode on for a Wine process by itself, so
+  launching a program now forces it on through Apple's `gamepolicyctl`, and
+  puts the policy back to automatic once every bottle that asked for it has
+  stopped, when Whisky quits, or on the next launch after a crash. On by
+  default, per bottle (**Performance → Turn on Game Mode**); needs Xcode,
+  which ships the tool. A policy someone forced on or off themselves is left
+  alone, and `whisky run` never touches it, since it exits before the game
+  does.
 
 ### Fixed
 - Removing a stale native dxgi.dll from a bottle now puts Wine's own marked

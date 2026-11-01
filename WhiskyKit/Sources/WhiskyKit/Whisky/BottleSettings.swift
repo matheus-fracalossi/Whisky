@@ -555,6 +555,17 @@ public struct BottleSettings: Codable, Equatable {
         set { performanceConfig.disableAppNap = newValue }
     }
 
+    /// Whether macOS Game Mode is turned on while this bottle runs.
+    ///
+    /// Game Mode gives the game priority on the CPU and GPU and halves
+    /// Bluetooth latency for controllers and headphones. macOS never turns it
+    /// on for a Wine process by itself, so Whisky forces it on through
+    /// ``GameMode``, which needs Xcode installed.
+    public var gameMode: Bool {
+        get { performanceConfig.gameMode }
+        set { performanceConfig.gameMode = newValue }
+    }
+
     // MARK: - Launcher compatibility settings
 
     /// Whether launcher compatibility mode is enabled.

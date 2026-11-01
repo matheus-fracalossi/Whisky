@@ -24,6 +24,7 @@ public struct BottlePerformanceConfig: Codable, Equatable {
     var disableShaderOptimizations: Bool = false // For debugging FPS issues
     var vcRedistInstalled: Bool = false // Track if VC++ runtime is installed
     var disableAppNap: Bool = false // Prevent macOS from throttling Wine processes
+    var gameMode: Bool = true // Force macOS Game Mode on while the bottle runs
 
     public init() {}
 
@@ -35,5 +36,6 @@ public struct BottlePerformanceConfig: Codable, Equatable {
             .decodeIfPresent(Bool.self, forKey: .disableShaderOptimizations) ?? false
         self.vcRedistInstalled = try container.decodeIfPresent(Bool.self, forKey: .vcRedistInstalled) ?? false
         self.disableAppNap = try container.decodeIfPresent(Bool.self, forKey: .disableAppNap) ?? false
+        self.gameMode = try container.decodeIfPresent(Bool.self, forKey: .gameMode) ?? true
     }
 }
