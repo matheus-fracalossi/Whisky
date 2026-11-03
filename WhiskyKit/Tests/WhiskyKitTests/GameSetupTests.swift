@@ -24,6 +24,7 @@ import Testing
 @Suite("Game setup")
 struct GameSetupTests {
     static let residentEvil2 = 883_710
+    static let residentEvil4 = 2_050_650
 
     @Test("Resident Evil 2 needs the pinned runtime, GPTK and registry values")
     func residentEvil2Plan() throws {
@@ -37,6 +38,28 @@ struct GameSetupTests {
         #expect(runtime.version == "4.0.0")
         #expect(runtime.fixups == [.systemLibiconv])
         #expect(runtime.sha256.count == 64)
+    }
+
+    @Test("Resident Evil 4 shares Resident Evil 2's runtime and leaves Metal 4 and MetalFX to the bottle")
+    func residentEvil4Plan() throws {
+        let plan = try #require(GameSetup.plan(steamAppId: Self.residentEvil4))
+        let residentEvil2 = try #require(GameSetup.plan(steamAppId: Self.residentEvil2))
+        #expect(plan.entry.id == "resident-evil-4")
+        #expect(plan.variant.requiresGPTK == true)
+        #expect(plan.variant.requiredRuntime == residentEvil2.variant.requiredRuntime)
+        #expect(plan.variant.settings.metal4Enabled == nil)
+        #expect(plan.variant.settings.metalFX == nil)
+        #expect(GameSetup.registryWrites(for: plan).contains(GameRegistryValue(
+            key: #"HKCU\Software\Wine\AppDefaults\re4.exe\DllOverrides"#,
+            name: "gameoverlayrenderer64",
+            type: "REG_SZ",
+            data: ""
+        )))
+        // Play rewrites re4.exe's entry from the launch plan, so the plan has to carry it too.
+        let launch = LaunchResolver.plan(steamAppId: Self.residentEvil4)
+        #expect(launch.overrides.dllOverrides?.contains(
+            DLLOverrideEntry(dllName: "gameoverlayrenderer64", mode: .disabled)
+        ) == true)
     }
 
     @Test("Setup writes the registry values and keeps DLL overrides per executable")

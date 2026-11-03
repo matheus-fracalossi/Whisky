@@ -63,6 +63,35 @@ struct SteamClientOrchestratorLaunchTests {
         #expect(driver.readyCalls == 1)
     }
 
+    @Test("Cold start: polling the booting prefix starts no Wine process, so the client gets to start")
+    func coldStartWhilePrefixBoots() async throws {
+        let (bottle, games) = try Fixture.makeBottle()
+        let driver = FakeSteamClientDriver(script: [[]])
+        let orchestrator = SteamClientOrchestrator(bottle: bottle, driver: driver, timing: Fixture.patient)
+        // The client start's registry import boots the prefix, and the import
+        // returns only once the boot's services exit. They exit after the
+        // prefix has been left alone for a while; any Wine process, a
+        // `tasklist.exe` poll included, keeps them up.
+        let booting = ["wineboot.exe", "services.exe", "winedevice.exe", "plugplay.exe", "svchost.exe", "reg.exe"]
+        var quietPolls = 0
+        driver.onStartClient = { driver.script = [booting] }
+        driver.onProcessList = {
+            if driver.script.first == booting { quietPolls = 0 }
+        }
+        driver.onHostRead = {
+            guard driver.script.first == booting else { return }
+            quietPolls += 1
+            if quietPolls >= 3 { driver.script = [["steam.exe"]] }
+        }
+        driver.onLaunchGame = { _ in driver.script = [["steam.exe", "game1.exe"]] }
+
+        orchestrator.launch(games[0])
+        await Fixture.awaitIdle(orchestrator)
+
+        #expect(orchestrator.launchError == nil)
+        #expect(driver.launched == [games[0].appId])
+    }
+
     @Test("Concurrent launches share one client startup")
     func singleFlightStartup() async throws {
         let (bottle, games) = try Fixture.makeBottle(games: [1_086_940, 1_245_620])

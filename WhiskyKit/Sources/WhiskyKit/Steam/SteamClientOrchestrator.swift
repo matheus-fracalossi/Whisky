@@ -266,8 +266,23 @@ public final class SteamClientOrchestrator: ObservableObject {
 // MARK: - Process snapshot
 
 extension SteamClientOrchestrator {
+    /// The processes Wine runs on its own while it boots a prefix and keeps it
+    /// up, plus the helpers Whisky runs through it. None of them is a client or
+    /// a game, so a host listing of nothing else has nothing to look for.
+    nonisolated static let wineOwnImageNames: Set<String> = [
+        "wineboot.exe", "services.exe", "winedevice.exe", "plugplay.exe", "svchost.exe",
+        "rpcss.exe", "explorer.exe", "conhost.exe", "winemenubuilder.exe", "rundll32.exe",
+        "start.exe", "reg.exe", "regedit.exe", "tasklist.exe", "taskkill.exe"
+    ]
+
     func runningImageNames() async -> Set<String> {
-        guard await driver.hostWineImageNames().isEmpty == false else { return [] }
+        // `tasklist.exe` is a Wine process of its own. Over a prefix that a
+        // launch's registry import is still booting, each one keeps the boot's
+        // services alive, and the import waits on their output until they
+        // exit: polled every couple of seconds, a cold Play never got as far
+        // as starting the client. Wine's own processes alone mean no client
+        // or game anywhere, so they are answered without it.
+        guard await !driver.hostWineImageNames().isSubset(of: Self.wineOwnImageNames) else { return [] }
         return await Set(runningProcesses().map { $0.imageName.lowercased() })
     }
 

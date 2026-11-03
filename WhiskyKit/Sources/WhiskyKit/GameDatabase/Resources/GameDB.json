@@ -6095,6 +6095,94 @@
         "lastUpdated": "2026-10-28T00:00:00Z",
         "referenceURL": "https://github.com/Sikarugir-App/Sikarugir/issues/178"
       }
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "aliases": [
+        "RE4",
+        "RE4 Remake",
+        "Biohazard RE:4"
+      ],
+      "subtitle": "Capcom",
+      "store": "steam",
+      "steamAppId": 2050650,
+      "rating": "playable",
+      "exeNames": [
+        "re4.exe"
+      ],
+      "pathPatterns": [
+        "resident evil 4  biohazard re4"
+      ],
+      "antiCheat": null,
+      "constraints": {
+        "cpuArchitectures": [
+          "arm64"
+        ],
+        "minMacOSVersion": "15.0.0",
+        "minWineVersion": "10.0"
+      },
+      "variants": [
+        {
+          "id": "d3dmetal-wine10",
+          "label": "D3DMetal (DirectX 12)",
+          "isDefault": true,
+          "whenToUse": "The 2023 remake on Steam, which only renders through DirectX 12",
+          "rationale": [
+            "Same RE Engine as Resident Evil 2, which dies within seconds on the wine 11 runtimes; this game plays on the CrossOver 25 / wine 10 runtime that runs Resident Evil 2, libiconv fix included",
+            "Played on D3DMetal with the ffmpeg winedmo media source that Resident Evil 2 needs for its videos",
+            "Steam injects its overlay renderer even with the overlay disabled for a game; it is kept out of re4.exe as it is out of re2.exe",
+            "The game offers FSR but not DLSS, so D3DMetal's DLSS-to-MetalFX bridge never engages"
+          ],
+          "settings": {
+            "graphicsBackend": "recommended",
+            "enhancedSync": "msync",
+            "avxEnabled": false
+          },
+          "environmentVariables": {},
+          "dllOverrides": [
+            {
+              "dllName": "gameoverlayrenderer64",
+              "mode": ""
+            }
+          ],
+          "winetricksVerbs": [],
+          "registryValues": [
+            {
+              "key": "HKCU\\Software\\Wine\\MediaFoundation",
+              "name": "DisableGstByteStreamHandler",
+              "type": "REG_DWORD",
+              "data": "1"
+            }
+          ],
+          "requiredRuntime": {
+            "version": "4.0.0",
+            "downloadURL": "https://github.com/frankea/Whisky/releases/download/v4.0.0-beta.2/Libraries.tar.gz",
+            "sha256": "492b1304172de5d51f8026398a90255ecb99a4fd0409df0bc674fdaad642c2b3",
+            "fixups": [
+              "systemLibiconv"
+            ],
+            "reason": "GPTK-capable CrossOver 25 / wine 10 runtime; the wine 11 runtimes crash RE Engine"
+          },
+          "requiresGPTK": true,
+          "testedWith": {
+            "lastTestedAt": "2026-11-02T00:00:00Z",
+            "macOSVersion": "26.6.2",
+            "wineVersion": "10.0",
+            "whiskyVersion": "3.7.0",
+            "cpuArchitecture": "arm64"
+          }
+        }
+      ],
+      "notes": [
+        "Metal 4 and MetalFX are left as the bottle has them; neither has been tested with this game"
+      ],
+      "knownIssues": [],
+      "provenance": {
+        "source": "community-reference",
+        "author": "Whisky Community",
+        "lastUpdated": "2026-11-03T00:00:00Z"
+      }
     }
   ]
 }

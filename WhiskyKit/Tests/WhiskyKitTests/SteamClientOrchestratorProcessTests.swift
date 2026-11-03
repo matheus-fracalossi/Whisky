@@ -81,6 +81,23 @@ struct SteamClientOrchestratorProcessTests {
         #expect(driver.listCalls == 0)
     }
 
+    @Test("Wine's own processes alone skip tasklist, anything else reads it")
+    func wineOwnProcessesShortCircuit() async throws {
+        let (bottle, _) = try Fixture.makeBottle()
+        let driver = FakeSteamClientDriver(script: [["services.exe", "steam.exe"]])
+        driver.hostOverride = [
+            "wineboot.exe", "services.exe", "winedevice.exe", "plugplay.exe", "svchost.exe", "reg.exe"
+        ]
+        let orchestrator = SteamClientOrchestrator(bottle: bottle, driver: driver, timing: Fixture.patient)
+
+        #expect(await orchestrator.runningImageNames().isEmpty)
+        #expect(driver.listCalls == 0)
+
+        driver.hostOverride = ["services.exe", "steam.exe"]
+        #expect(await orchestrator.runningImageNames().contains("steam.exe"))
+        #expect(driver.listCalls == 1)
+    }
+
     @Test("Stopping a game kills only its processes and drops the snapshot")
     func stopGame() async throws {
         let (bottle, games) = try Fixture.makeBottle()

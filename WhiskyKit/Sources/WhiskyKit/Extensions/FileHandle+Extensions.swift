@@ -240,7 +240,9 @@ extension FileHandle {
         header += "Bottle Name: \(bottle.settings.name)\n"
         header += "Bottle URL: \(bottle.url.path)\n\n"
 
-        if let version = WhiskyWineInstaller.whiskyWineVersion() {
+        // The bottle's own runtime: a game bottle pinned to another one ran on
+        // that, and the global install's version would misreport it.
+        if let version = bottle.runtime.info?.version {
             header += "WhiskyWine Version: \(version.major).\(version.minor).\(version.patch)\n"
         }
         header += "Windows Version: \(bottle.settings.windowsVersion)\n"

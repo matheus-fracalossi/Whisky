@@ -31,6 +31,10 @@ final class FakeSteamClientDriver: SteamClientDriver {
     /// Simulated `tasklist.exe` latency, for the coalescing test.
     var listDelay: Duration = .zero
     var onStartClient: (() -> Void)?
+    /// Runs on every `ps` read, before it answers.
+    var onHostRead: (() -> Void)?
+    /// Runs on every `tasklist.exe` read, before it answers.
+    var onProcessList: (() -> Void)?
     var onLaunchGame: ((SteamGame) -> Void)?
     var launchFailure: Error?
 
@@ -53,11 +57,13 @@ final class FakeSteamClientDriver: SteamClientDriver {
 
     func hostWineImageNames() async -> Set<String> {
         hostCalls += 1
+        onHostRead?()
         return hostOverride ?? Set(current)
     }
 
     func processList() async -> [WineProcess] {
         listCalls += 1
+        onProcessList?()
         if listDelay > .zero {
             try? await Task.sleep(for: listDelay)
         }
