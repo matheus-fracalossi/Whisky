@@ -57,6 +57,8 @@
 		6E6C0CF62A419A8300356232 /* WhiskyWineDownloadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6C0CF52A419A8300356232 /* WhiskyWineDownloadView.swift */; };
 		6EFA17E70000000000000001 /* WhiskyWineDownloadFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EFA17E70000000000000002 /* WhiskyWineDownloadFormatting.swift */; };
 		6E6C0CF82A419A8C00356232 /* WhiskyWineInstallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6C0CF72A419A8C00356232 /* WhiskyWineInstallView.swift */; };
+		1A2B3C502E0107F000AABBCC /* Setup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4F2E0107F000AABBCC /* Setup.swift */; };
+		1A2B3C512E0107F000AABBCC /* GPTKDiskImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F6A7B8C90113A9B0C1F3 /* GPTKDiskImage.swift */; };
 		6E70A49B2A9A2197007799E9 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E70A49A2A9A2197007799E9 /* Main.swift */; };
 		6E70A4A12A9A280C007799E9 /* WhiskyCmd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E70A4A02A9A280C007799E9 /* WhiskyCmd.swift */; };
 		6E7C07BE2AAE7B0100F6E66B /* ProgramShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7C07BD2AAE7B0100F6E66B /* ProgramShortcut.swift */; };
@@ -256,6 +258,7 @@
 		6EFA17E70000000000000002 /* WhiskyWineDownloadFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhiskyWineDownloadFormatting.swift; sourceTree = "<group>"; };
 		6E6C0CF72A419A8C00356232 /* WhiskyWineInstallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhiskyWineInstallView.swift; sourceTree = "<group>"; };
 		6E70A4982A9A2197007799E9 /* WhiskyCmd */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = WhiskyCmd; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A2B3C4F2E0107F000AABBCC /* Setup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Setup.swift; sourceTree = "<group>"; };
 		6E70A49A2A9A2197007799E9 /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
 		6E70A4A02A9A280C007799E9 /* WhiskyCmd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhiskyCmd.swift; sourceTree = "<group>"; };
 		6E7C07BD2AAE7B0100F6E66B /* ProgramShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramShortcut.swift; sourceTree = "<group>"; };
@@ -636,6 +639,7 @@
 			isa = PBXGroup;
 			children = (
 				6E70A49A2A9A2197007799E9 /* Main.swift */,
+				1A2B3C4F2E0107F000AABBCC /* Setup.swift */,
 				1A2B3C4E2E0107F000AABBCC /* TextTable.swift */,
 			);
 			path = WhiskyCmd;
@@ -1120,6 +1124,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E70A49B2A9A2197007799E9 /* Main.swift in Sources */,
+				1A2B3C502E0107F000AABBCC /* Setup.swift in Sources */,
+				1A2B3C512E0107F000AABBCC /* GPTKDiskImage.swift in Sources */,
 				1A2B3C4D2E0107F000AABBCC /* TextTable.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -59,6 +59,7 @@ struct Whisky: AsyncParsableCommand {
             Run.self,
             Games.self,
             Launch.self,
+            Setup.self,
             Shortcut.self,
             Shellenv.self
             /* Install.self,
