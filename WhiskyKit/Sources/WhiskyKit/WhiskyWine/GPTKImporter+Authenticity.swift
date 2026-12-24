@@ -42,6 +42,20 @@ extension GPTKImporter {
         GPTKAppleCode(name: "D3DMetal.framework", identifier: "com.apple.D3DMetal")
     ]
 
+    /// Apple-built frameworks only some releases ship, held to the same
+    /// signature and layout rules when present. GPTK 4.0b4 adds the arm64e
+    /// framework behind Wine's `aarch64-unix` bridge; the x86_64 runtime never
+    /// loads it, and nothing in D3DMetal links to it.
+    static let optionalAppleSignedCode = [
+        GPTKAppleCode(name: "CrossArchitecture.framework", identifier: "com.apple.CrossArchitecture")
+    ]
+
+    /// Whether anything, a link included, sits at `url`. Unlike `fileExists`
+    /// it does not follow a link, so a dangling one still counts as present.
+    static func isPresent(_ url: URL) -> Bool {
+        (try? FileManager.default.attributesOfItem(atPath: url.path(percentEncoded: false))) != nil
+    }
+
     /// Whether the code object at `url` (a Mach-O file or a bundle) carries a
     /// valid Apple signature for `identifier`.
     ///
@@ -128,31 +142,40 @@ extension GPTKImporter {
     /// Finder's `.DS_Store` is allowed at each level: nothing loads it, and
     /// strict mode allows it in the framework root and in `Versions` too.
     static func unsealedItem(inExternal external: URL) -> String? {
-        let framework = external.appending(path: "D3DMetal.framework")
-        let versions = framework.appending(path: "Versions")
-        let sealed = versions.appending(path: "A")
         let attributes = try? FileManager.default.attributesOfItem(atPath: external.path(percentEncoded: false))
         guard attributes?[.type] as? FileAttributeType == .typeDirectory else {
             return "external"
         }
+        let optionalNames = optionalAppleSignedCode.map(\.name)
+        let frameworks = ["D3DMetal.framework"]
+            + optionalNames.filter { isPresent(external.appending(path: $0)) }
         return firstUnexpectedItem(in: external, at: "external") { name, type, _ in
             switch name {
             case "libd3dshared.dylib": type == .typeRegular
             case "D3DMetal.framework": type == .typeDirectory
-            default: false
+            default: optionalNames.contains(name) && type == .typeDirectory
             }
-        } ?? firstUnexpectedItem(in: framework, at: "external/D3DMetal.framework") { name, type, link in
+        } ?? frameworks.lazy.compactMap { name in
+            unsealedItem(inFramework: external.appending(path: name), at: "external/\(name)")
+        }.first
+    }
+
+    /// The first item in or around a framework's sealed `Versions/A` that is
+    /// not Apple's layout, as `path/...`; see ``unsealedItem(inExternal:)``.
+    private static func unsealedItem(inFramework framework: URL, at path: String) -> String? {
+        let versions = framework.appending(path: "Versions")
+        return firstUnexpectedItem(in: framework, at: path) { name, type, link in
             if name == "Versions" {
                 return type == .typeDirectory
             }
             return link == "Versions/Current/\(name)" || link == "Versions/A/\(name)"
-        } ?? firstUnexpectedItem(in: versions, at: "external/D3DMetal.framework/Versions") { name, type, link in
+        } ?? firstUnexpectedItem(in: versions, at: "\(path)/Versions") { name, type, link in
             switch name {
             case "A": type == .typeDirectory
             case "Current": link == "A"
             default: false
             }
-        } ?? firstLinkOrSpecialFile(under: sealed, at: "external/D3DMetal.framework/Versions/A")
+        } ?? firstLinkOrSpecialFile(under: versions.appending(path: "A"), at: "\(path)/Versions/A")
     }
 
     /// The first item in `folder` or anywhere below it that is neither a

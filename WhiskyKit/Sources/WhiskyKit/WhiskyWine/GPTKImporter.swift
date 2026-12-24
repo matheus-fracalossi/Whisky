@@ -251,6 +251,12 @@ public enum GPTKImporter {
         for code in appleSignedCode where !isAppleSigned(external.appending(path: code.name), code.identifier) {
             throw GPTKImportError.notAppleSigned("external/\(code.name)")
         }
+        for code in optionalAppleSignedCode {
+            let url = external.appending(path: code.name)
+            if isPresent(url), !isAppleSigned(url, code.identifier) {
+                throw GPTKImportError.notAppleSigned("external/\(code.name)")
+            }
+        }
         if let item = unsealedItem(inExternal: external) {
             throw GPTKImportError.unsealedItem(item)
         }
