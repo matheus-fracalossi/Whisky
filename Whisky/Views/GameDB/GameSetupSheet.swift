@@ -251,10 +251,8 @@ struct GameSetupSheet: View {
     /// manifest it still thinks it owns.
     private func moveGame(from source: Bottle) async throws {
         guard let gameBottle, let appId = plan.entry.steamAppId else { return }
-        for bottle in [source, gameBottle] {
-            if await Wine.isWineserverRunning(for: bottle) {
-                throw GameSetupSheetError.steamRunning(bottle.settings.name)
-            }
+        for bottle in [source, gameBottle] where await Wine.isWineserverRunning(for: bottle) {
+            throw GameSetupSheetError.steamRunning(bottle.settings.name)
         }
         let from = source.url
         let destination = gameBottle.url

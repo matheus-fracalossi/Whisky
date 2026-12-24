@@ -201,7 +201,7 @@ struct MachOLinkage {
                     let start = offset + nameStart
                     let end = bytes[start ..< offset + size].firstIndex(of: 0) ?? offset + size
                     dylibs.append(DylibReference(
-                        name: String(decoding: bytes[start ..< end], as: UTF8.self),
+                        name: String(bytes: bytes[start ..< end], encoding: .utf8) ?? "",
                         nameOffset: start,
                         capacity: size - nameStart
                     ))
@@ -259,7 +259,7 @@ struct MachOLinkage {
             guard nameIndex < stringSize else { continue }
             let start = stringOffset + nameIndex
             let end = bytes[start ..< stringOffset + stringSize].firstIndex(of: 0) ?? stringOffset + stringSize
-            names.insert(String(decoding: bytes[start ..< end], as: UTF8.self))
+            if let name = String(bytes: bytes[start ..< end], encoding: .utf8) { names.insert(name) }
         }
         return names
     }

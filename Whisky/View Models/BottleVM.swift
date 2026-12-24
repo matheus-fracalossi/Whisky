@@ -1,3 +1,4 @@
+// swiftlint:disable file_length
 //
 //  BottleVM.swift
 //  Whisky
@@ -79,6 +80,7 @@ private let bottleVMLogger = Logger(
 )
 
 @MainActor
+// swiftlint:disable:next type_body_length
 final class BottleVM: ObservableObject {
     static let shared = BottleVM()
 

@@ -512,9 +512,7 @@ public class Wine {
             (bottle.settings.autoEnableDXVK &&
                 bottle.settings.detectedLauncher?.requiresDXVK == true)
 
-        if shouldEnableDXVK {
-            try enableDXVK(bottle: bottle)
-        }
+        if shouldEnableDXVK { try enableDXVK(bottle: bottle) }
 
         // Build the Wine environment with program overrides flowing through the programUser layer
         var wineEnvironment = constructWineEnvironment(

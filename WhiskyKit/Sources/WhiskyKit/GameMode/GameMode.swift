@@ -265,7 +265,7 @@ public final class GameMode {
             // reading after it exits cannot deadlock.
             process.waitUntilExit()
             let output = pipe.fileHandleForReading.readDataToEndOfFile()
-            return process.terminationStatus == 0 ? String(decoding: output, as: UTF8.self) : nil
+            return process.terminationStatus == 0 ? String(bytes: output, encoding: .utf8) : nil
         }
     }
 }
