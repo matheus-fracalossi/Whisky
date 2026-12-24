@@ -40,6 +40,7 @@ struct GameDBDirectX12OnlyTests {
         "red-dead-redemption-2",
         "resident-evil-2",
         "resident-evil-4",
+        "resident-evil-village",
         "starfield",
         "street-fighter-6",
         "talos-principle-2"

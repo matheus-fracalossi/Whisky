@@ -6183,6 +6183,87 @@
         "author": "Whisky Community",
         "lastUpdated": "2026-11-03T00:00:00Z"
       }
+    },
+    {
+      "id": "resident-evil-village",
+      "title": "Resident Evil Village",
+      "aliases": [
+        "RE8",
+        "RE Village",
+        "Biohazard Village"
+      ],
+      "subtitle": "Capcom",
+      "store": "steam",
+      "steamAppId": 1196590,
+      "rating": "unverified",
+      "exeNames": [
+        "re8.exe"
+      ],
+      "pathPatterns": [
+        "resident evil village biohazard village"
+      ],
+      "antiCheat": null,
+      "constraints": {
+        "cpuArchitectures": [
+          "arm64"
+        ],
+        "minMacOSVersion": "15.0.0",
+        "minWineVersion": "10.0"
+      },
+      "variants": [
+        {
+          "id": "d3dmetal-wine10",
+          "label": "D3DMetal (DirectX 12)",
+          "isDefault": true,
+          "whenToUse": "The Steam release, which only renders through DirectX 12",
+          "rationale": [
+            "Same RE Engine as Resident Evil 2 and 4, which die within seconds on the wine 11 runtimes; this uses the CrossOver 25 / wine 10 runtime they play on, libiconv fix included",
+            "D3DMetal with the ffmpeg winedmo media source the other RE Engine games need for their videos",
+            "Steam injects its overlay renderer even with the overlay disabled for a game; it is kept out of re8.exe as it is out of re2.exe and re4.exe"
+          ],
+          "settings": {
+            "graphicsBackend": "recommended",
+            "enhancedSync": "msync",
+            "avxEnabled": false
+          },
+          "environmentVariables": {},
+          "dllOverrides": [
+            {
+              "dllName": "gameoverlayrenderer64",
+              "mode": ""
+            }
+          ],
+          "winetricksVerbs": [],
+          "registryValues": [
+            {
+              "key": "HKCU\\Software\\Wine\\MediaFoundation",
+              "name": "DisableGstByteStreamHandler",
+              "type": "REG_DWORD",
+              "data": "1"
+            }
+          ],
+          "requiredRuntime": {
+            "version": "4.0.0",
+            "downloadURL": "https://github.com/frankea/Whisky/releases/download/v4.0.0-beta.2/Libraries.tar.gz",
+            "sha256": "492b1304172de5d51f8026398a90255ecb99a4fd0409df0bc674fdaad642c2b3",
+            "fixups": [
+              "systemLibiconv"
+            ],
+            "reason": "GPTK-capable CrossOver 25 / wine 10 runtime; the wine 11 runtimes crash RE Engine"
+          },
+          "requiresGPTK": true
+        }
+      ],
+      "notes": [
+        "Not tested on Whisky yet: the variant copies Resident Evil 4's, the RE Engine game that plays here",
+        "Metal 4 and MetalFX are left as the bottle has them; neither has been tested with this game"
+      ],
+      "knownIssues": [],
+      "provenance": {
+        "source": "community-reference",
+        "author": "Whisky Community",
+        "lastUpdated": "2026-12-24T00:00:00Z"
+      }
     }
   ]
 }

@@ -25,6 +25,7 @@ import Testing
 struct GameSetupTests {
     static let residentEvil2 = 883_710
     static let residentEvil4 = 2_050_650
+    static let residentEvilVillage = 1_196_590
 
     @Test("Resident Evil 2 needs the pinned runtime, GPTK and registry values")
     func residentEvil2Plan() throws {
@@ -60,6 +61,21 @@ struct GameSetupTests {
         #expect(launch.overrides.dllOverrides?.contains(
             DLLOverrideEntry(dllName: "gameoverlayrenderer64", mode: .disabled)
         ) == true)
+    }
+
+    @Test("Resident Evil Village gets Resident Evil 4's setup, keyed on re8.exe")
+    func residentEvilVillagePlan() throws {
+        let plan = try #require(GameSetup.plan(steamAppId: Self.residentEvilVillage))
+        let residentEvil4 = try #require(GameSetup.plan(steamAppId: Self.residentEvil4))
+        #expect(plan.entry.id == "resident-evil-village")
+        #expect(plan.variant.requiresGPTK == true)
+        #expect(plan.variant.requiredRuntime == residentEvil4.variant.requiredRuntime)
+        #expect(GameSetup.registryWrites(for: plan).contains(GameRegistryValue(
+            key: #"HKCU\Software\Wine\AppDefaults\re8.exe\DllOverrides"#,
+            name: "gameoverlayrenderer64",
+            type: "REG_SZ",
+            data: ""
+        )))
     }
 
     @Test("Setup writes the registry values and keeps DLL overrides per executable")
