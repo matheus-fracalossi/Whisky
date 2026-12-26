@@ -55,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   screen.
 
 ### Fixed
+- Full-screen and borderless games can be picked in the macOS window-sharing
+  picker, once `scripts/winemac-sharing/patch.py` has been run on a runtime.
+  Wine's Mac driver raised them to a window level the picker ignores. The
+  patched driver keeps them on the floating level, hides the menu bar and Dock
+  itself, and no longer captures the displays, so MouseGuard's capture has no
+  effect there. Run it again after a runtime is reinstalled or updated.
 - Removing a stale native dxgi.dll from a bottle now puts Wine's own marked
   builtin copy back in its place. Wine's loader only finds a builtin through
   its system32 placeholder, so an empty slot made `dxgi.dll` unloadable and
